@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
-import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import ItemMenu from "../components/itemMenu";
 import '../styles/global.css';
 
 export default function RootLayout() {
@@ -11,55 +11,55 @@ export default function RootLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerShown: false,
         tabBarStyle: {
           position: "absolute",
-          bottom: insets.bottom + 2,
-          marginHorizontal: 10,
-          borderRadius: 30,
-          borderTopWidth: 0,
-          elevation: 10,
-          height: 70,
+          bottom: insets.bottom + 10,
+          justifyContent: "center",
           alignItems: "center",
-          backgroundColor: "#1e293b"
+          padding: 0,
+          marginHorizontal: 30,
+          paddingVertical: 2,
+          height: 70,
+          borderRadius: 40,
+          backgroundColor: "#1e293b",
+          borderWidth: 1,
+          borderColor: "#475569"
         },
+        tabBarItemStyle: {
+          bottom: -insets.bottom,
+          padding: 0
+        },
+        headerShown: false,
         tabBarShowLabel: false,
-        tabBarItemStyle:{
-          paddingVertical: 0
-        }
+        animation: "shift"
       }}
     >
-      <Tabs.Screen 
-        name="Cards/index" 
-        options={{ 
-          title: "Cards",
-          tabBarIcon: ({focused, color}) => {
-            if(focused){
-              return <MaterialCommunityIcons name="cards" size={32} color={"#FFF"} />
+      <Tabs.Screen
+        name="Cards/index"
+        options={{
+          tabBarIcon: ({ focused, color }) => {
+            if (focused) {
+              return <ItemMenu nameIcon="cards" title="Baralhos" />
             }
-
-            return <MaterialCommunityIcons name="cards" size={32} color={color} />
+            return <MaterialCommunityIcons name="cards" size={24} color={color}/>
           }
-          }} />
+
+        }}
+      />
 
       <Tabs.Screen
         name="Home/index"
         options={{
-          title: "Criar",
-          tabBarIcon: ({ focused, color, size }) => {
-            if (focused) {
-              return (
-                <View className="bg-slate-100 rounded-full flex flex-row gap-2">
-                  <MaterialCommunityIcons name="credit-card-edit" size={32} color={"#1e293b"} />
-                  <Text className="text-xs text-slate-700">Criar Baralho</Text>
-                </View>
-              )
+          tabBarIcon: ({ focused, color }) => {
+            if(focused){
+              return <ItemMenu nameIcon="credit-card-edit" title="Criar" />
             }
-            return <MaterialCommunityIcons name="credit-card-edit" size={32} color={color} />
-          },
-        }} />
+            return <MaterialCommunityIcons name="credit-card-edit-outline" size={24} color={color} />
+          }
+        }}
+      />
 
       <Tabs.Screen name="index" options={{ title: "Home" }} />
-    </Tabs>
+    </Tabs >
   )
 }

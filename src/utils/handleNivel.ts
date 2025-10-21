@@ -3,9 +3,9 @@ import type { Nivel } from "../type";
 export default function HandleNivel(nivel: Nivel): string {
   switch (nivel) {
     case "Muito Fácil":
-      return "#34D399"; // verde claro
+      return "#22C55E"; // verde escuro (green-500)
     case "Fácil":
-      return "#60A5FA"; // azul claro
+      return "#86EFAC"; // verde claro
     case "Mediano":
       return "#FACC15"; // amarelo
     case "Difícil":

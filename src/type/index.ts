@@ -3,7 +3,8 @@ export interface Baralho {
     title: string,
     cards: Card[],
     data: Date,
-    nivel: Nivel
+    nivel: Nivel,
+    image: string | null
 }
 
 export interface Card {

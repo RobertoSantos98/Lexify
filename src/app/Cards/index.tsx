@@ -1,5 +1,5 @@
-import CardsMedios from "@/src/components/CardsMedios";
 import RenderItensBaralho from "@/src/components/RenderItensBaralho";
+import SectionBaralhosProntos from "@/src/components/SectionBaralhosProntos";
 import { Baralho } from "@/src/type";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Dimensions, ScrollView, Text, View } from "react-native";
@@ -156,7 +156,7 @@ export default function Cards() {
                 ))}
             </ScrollView>
 
-            <CardsMedios title="Baralhos Prontos" subTitle="Ver Todos" baralho={baralhos[1]}/>
+            <SectionBaralhosProntos baralhos={[baralhos[1], baralhos[2]]} />
 
         </ScrollView>
     )

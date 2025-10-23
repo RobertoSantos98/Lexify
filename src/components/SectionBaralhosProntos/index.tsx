@@ -20,18 +20,20 @@ export default function SectionBaralhosProntos({ baralhos }: CardsMediosProps) {
                 action={() => console.log("Clicou no ver todos")}
             />
 
-            <View>
+            <View style={{ flex: 1 }}>
                 <FlatList
                     data={baralhos}
-                    renderItem={({ item }) => <RenderItem nivel={item.nivel} image={item.image} title={item.title} />}
+                    renderItem={({ item }) => (
+                        <RenderItem nivel={item.nivel} image={item.image} title={item.title} />
+                    )}
+                    keyExtractor={(item, index) => index.toString()}
                     horizontal
-                    pagingEnabled
                     showsHorizontalScrollIndicator={false}
                     snapToAlignment="center"
                     decelerationRate="fast"
+                    pagingEnabled
                     contentContainerStyle={{
-                        alignItems: "center",
-                        paddingHorizontal: 10
+                        paddingHorizontal: (width - width * 0.85) / 2, // centraliza o 1º e último card
                     }}
                 />
 
@@ -52,7 +54,7 @@ function RenderItem({ nivel, image, title }: RenderItemProps) {
     return (
         <Pressable className="bg-slate-600 h-52 mx-5 rounded-xl" style={{ elevation: 10, width: cardWidth }}>
             <View className="rounded-t-xl p-2" style={{ backgroundColor: HandleNivel(nivel) }}>
-                <Text className="text-white">Nivel: Fácil</Text>
+                <Text className="text-white">Nível: {nivel}</Text>
             </View>
             <View className='flex flex-row flex-1'>
                 <Image source={{ uri: image }} className='w-1/3 h-full' style={{ borderBottomLeftRadius: 12 }} />

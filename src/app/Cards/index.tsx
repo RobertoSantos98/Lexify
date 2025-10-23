@@ -1,5 +1,7 @@
 import RenderItensBaralho from "@/src/components/RenderItensBaralho";
 import SectionBaralhosProntos from "@/src/components/SectionBaralhosProntos";
+import SectionCardsUltimosVisitados from "@/src/components/SectionCardsUltimosVisitados";
+import SectionUltimosVisualizados from "@/src/components/SectionUltimosVisualizados";
 import { Baralho } from "@/src/type";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Dimensions, ScrollView, Text, View } from "react-native";
@@ -23,7 +25,7 @@ export default function Cards() {
             ],
             data: new Date("2025-10-10"),
             nivel: "Fácil",
-            image: null
+            image: "https://images.pexels.com/photos/5303510/pexels-photo-5303510.jpeg"
         },
         {
             title: "Vocabulário de Viagem",
@@ -105,6 +107,26 @@ export default function Cards() {
             nivel: "Muito Difícil",
             image: null
         },
+        {
+            title: "Night",
+            cards: [
+                {
+                    word: "Plot Night",
+                    translation: "Reviravolta",
+                    example: "That plot twist was amazing",
+                    nivel: "Muito Difícil",
+                },
+                {
+                    word: "Spoiler",
+                    translation: "Revelação",
+                    example: "No spoilers, please!",
+                    nivel: "Fácil",
+                },
+            ],
+            data: new Date("2025-05-03"),
+            nivel: "Muito Difícil",
+            image: null
+        },
     ]);
 
     // Dividindo os baralhos em colunas de 3 itens
@@ -140,9 +162,14 @@ export default function Cards() {
     return (
         <ScrollView className="flex-1 bg-slate-700">
             <Animated.View className="absolute w-5/6 h-96 bg-lime-400 rotate-45 -top-28 -left-20" style={{ transform: [{ rotateZ: rotate }], borderRadius: 50, elevation: 20, shadowColor: "#22c55e" }} />
-            <Animated.View className="absolute w-5/6 h-96 bg-lime-400 rotate-45 top-80 -right-28" style={{ transform: [{ rotateZ: rotate }], borderRadius: 50, elevation: 20, shadowColor: "#22c55e" }} />
+            <Animated.View className="absolute w-5/6 h-80 bg-lime-400 rotate-45 top-80 -right-28" style={{ transform: [{ rotateZ: rotate }], borderRadius: 50, elevation: 20, shadowColor: "#22c55e" }} />
+            <Animated.View className="absolute w-4/6 h-64 bg-lime-400 rotate-45 top-3/4 -left-28" style={{ transform: [{ rotateZ: rotate }], borderRadius: 50, elevation: 20, shadowColor: "#22c55e" }} />
+            
             <Text className="text-white px-5 py-2 font-bold text-2xl" style={{ marginTop: insets.top }}>Baralhos</Text>
             <Text className="text-white px-5 mr-24 text-nowrap">Estude o quanto quiser e de onde estiver, crie os seus baralhos através de videos do youtube.</Text>
+
+            <SectionUltimosVisualizados baralhos={baralhos} />
+            
             <View className="mx-5 my-2">
                 <Text className="text-white font-bold text-lg ">Baralhos Rápidos</Text>
             </View>
@@ -157,6 +184,14 @@ export default function Cards() {
             </ScrollView>
 
             <SectionBaralhosProntos baralhos={[baralhos[1], baralhos[2]]} />
+
+
+            <SectionCardsUltimosVisitados baralhos={baralhos} />
+            
+            
+            <SectionBaralhosProntos baralhos={[baralhos[0], baralhos[1]]} />
+
+            <View className="pb-32" />
 
         </ScrollView>
     )

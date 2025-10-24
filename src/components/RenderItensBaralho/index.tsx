@@ -12,8 +12,8 @@ export default function RenderItensBaralho(props: RenderItensProps) {
         <TouchableOpacity
             className="p-2 rounded mb-1 w-full"
             style={{
-                backgroundColor: "rgba(72, 85, 105, 0.6)",
-                borderLeftWidth: 8,
+                backgroundColor: "rgba(45, 45, 45, 0.3)",
+                borderLeftWidth: 6,
                 borderColor: HandleNivel(props.baralho.nivel),
             }}
         >

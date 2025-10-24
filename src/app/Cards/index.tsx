@@ -85,7 +85,7 @@ export default function Cards() {
             ],
             data: new Date("2025-07-20"),
             nivel: "Mediano",
-            image: null
+            image: "https://s3.static.brasilescola.uol.com.br/be/2024/10/ilustracao-colorida-com-a-giria-lol-uma-das-girias-em-ingles-mais-conhecidas-no-brasil.jpg"
         },
         {
             title: "Filmes e séries",
@@ -105,7 +105,7 @@ export default function Cards() {
             ],
             data: new Date("2025-05-03"),
             nivel: "Muito Difícil",
-            image: null
+            image: "https://blog.colombo.com.br/wp-content/uploads/2021/04/Filmes-e-series-mais-assistidos-da-Netflix.jpg"
         },
         {
             title: "Night",
@@ -125,7 +125,7 @@ export default function Cards() {
             ],
             data: new Date("2025-05-03"),
             nivel: "Muito Difícil",
-            image: null
+            image: "https://img.freepik.com/vetores-gratis/noite-na-floresta_1308-69877.jpg"
         },
     ]);
 
@@ -160,7 +160,7 @@ export default function Cards() {
 
 
     return (
-        <ScrollView className="flex-1 bg-slate-700">
+        <ScrollView className="flex-1 bg-gray-900">
             <Animated.View className="absolute w-5/6 h-96 bg-lime-400 rotate-45 -top-28 -left-20" style={{ transform: [{ rotateZ: rotate }], borderRadius: 50, elevation: 20, shadowColor: "#22c55e" }} />
             <Animated.View className="absolute w-5/6 h-80 bg-lime-400 rotate-45 top-80 -right-28" style={{ transform: [{ rotateZ: rotate }], borderRadius: 50, elevation: 20, shadowColor: "#22c55e" }} />
             <Animated.View className="absolute w-4/6 h-64 bg-lime-400 rotate-45 top-3/4 -left-28" style={{ transform: [{ rotateZ: rotate }], borderRadius: 50, elevation: 20, shadowColor: "#22c55e" }} />
